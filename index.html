@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToolReady: 100 apps researched by an agent | M. Aditya Vardhan</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0f172a;--mute:#475569;--line:#e2e8f0;--panel:#f8fafc;--f:#0f766e;--t:#2b6cb0;--p:#b45309;--a:#9a3412;--o:#64748b;--bad:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 20px 64px}
+h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;line-height:1.2;margin:0}
+h1{font-size:clamp(1.9rem,4.6vw,2.9rem);max-width:22ch}
+h2{font-size:1.5rem;margin:48px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+p{max-width:70ch;margin:8px 0}
+.mute{color:var(--mute)}
+.lead{font-size:1.1rem;max-width:62ch}
+.pat{display:grid;gap:12px;margin:20px 0;padding:0;list-style:none}
+.pat li{background:var(--panel);border-left:4px solid var(--f);padding:12px 16px;border-radius:0 6px 6px 0;max-width:80ch}
+.pat b{display:block;font-size:1.05rem}
+.bar{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:16px 0 8px}
+.bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;min-width:2px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.cat{display:grid;grid-template-columns:minmax(150px,230px) 1fr 44px;gap:8px 12px;align-items:center;font-size:.92rem;margin-top:12px}
+.cat .tr{height:12px;background:var(--panel);border-radius:6px;overflow:hidden}
+.cat .tr div{height:100%;background:var(--f)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+input,select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px;max-height:560px;overflow-y:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--panel);z-index:1}
+td.n{white-space:normal}
+.pill{padding:2px 8px;border-radius:10px;color:#fff;font-size:.78rem}
+.ok{color:var(--f)}.no{color:var(--bad)}
+.fl{color:var(--p)}
+.steps{display:grid;gap:8px;padding:0;margin:12px 0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding-left:34px;position:relative;max-width:72ch}
+.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);text-align:center;font-size:.8rem;line-height:24px}
+.sc th,.sc td{text-align:right}.sc th:first-child,.sc td:first-child{text-align:left}
+code{background:var(--panel);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--panel);padding:12px;border-radius:6px;overflow-x:auto;font-size:.85rem}
+a{color:var(--f)}
+:focus-visible{outline:2px solid var(--f);outline-offset:2px}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav div{max-width:980px;margin:0 auto;padding:11px 20px;display:flex;gap:6px 20px;align-items:center;flex-wrap:wrap;font-size:.9rem}
+.nav b{margin-right:auto;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:1rem}
+.nav b span{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;font-size:.85rem;color:var(--mute);margin-left:6px}
+.nav a{color:var(--mute);text-decoration:none}.nav a:hover{color:var(--ink);text-decoration:underline}
+.by{color:var(--mute);margin:0 0 14px;font-size:.95rem}.by b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border:1px solid var(--line);border-radius:8px;margin:26px 0 8px;overflow:hidden;max-width:none}
+.stats div{padding:14px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.stats b{display:block;font:600 1.8rem/1.2 "Iowan Old Style","Palatino Linotype",Georgia,serif}
+.stats span{font-size:.85rem;color:var(--mute)}
+#tb tr:nth-child(even){background:var(--panel)}
+footer{border-top:1px solid var(--line);background:var(--panel);padding:28px 20px;font-size:.92rem}
+footer div{max-width:980px;margin:0 auto}
+footer p{margin:4px 0}
+body{background:#fff;color:var(--ink)}
+h1{letter-spacing:-.015em}
+.nav{box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.pat li{border:1px solid var(--line);border-left:4px solid var(--f);box-shadow:0 1px 2px rgba(15,23,42,.05);background:#fff}
+.stats{background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.tw{box-shadow:0 1px 3px rgba(15,23,42,.06)}
+th{font-weight:600;color:var(--mute);border-bottom:1px solid var(--line)}
+#tb tr:nth-child(even){background:#fff}
+#tb tr:hover{background:#f1f5f9}
+input:focus,select:focus{border-color:var(--f);outline:2px solid rgba(15,118,110,.25)}
+pre{background:#f8fafc;border:1px solid var(--line)}
+footer{background:#f8fafc}
+@media(max-width:600px){.cat{grid-template-columns:110px 1fr 38px}}
+</style>
+</head>
+<body>
+<nav class="nav"><div><b>ToolReady<span>by M. Aditya Vardhan</span></b><a href="#access">Patterns</a><a href="#table">All 100 apps</a><a href="#agent">The agent</a><a href="#verify">Accuracy</a><a href="#run">Run it</a></div></nav>
+<main>
+
+<p class="by"><b>ToolReady</b>, a research agent that checks whether apps are ready to become AI-agent tools. Built and verified by <b>M. Aditya Vardhan</b>.</p>
+<h1>Six in ten apps hand out credentials freely. Support and ads tools mostly do not.</h1>
+<p class="lead">ToolReady researched 100 apps for what an AI-agent toolkit needs: auth, how a developer gets access, API surface, MCP, and whether it can be built today. I then checked 26 of them by hand against the vendors’ own docs. The agent was strong on access and buildability and weak on MCP and auth lists. The misses are listed below.</p>
+
+<div class="stats">
+<div><b>100</b><span>apps researched by an agent</span></div>
+<div><b>60%</b><span>let a developer get credentials alone</span></div>
+<div><b>92%</b><span>access answers right on 26 hand-checked apps</span></div>
+<div><b>65%</b><span>auth lists matched exactly, the weakest field</span></div>
+</div>
+<ul class="pat">
+<li><b>60 of 100 apps are self-serve (48 free, 12 trial). 38 are gated.</b>Gates are vendor approval or app review (25 apps), a paid plan (11), contact sales (1), or no public API (1). Two are unknown.</li>
+<li><b>The category predicts the gate better than the app does.</b>Communications (90% self-serve), CRM (80%) and developer platforms (80%) are mostly open. Support (20%) and marketing and ads (40%) are mostly gated.</li>
+<li><b>Only 30 apps are buildable today with no major limit. 67 are partial, 3 are not.</b>The most common reason an app is not a clean yes is vendor approval or app review (31 of the 70), then a paid plan (20).</li>
+<li><b>OAuth2 is the most common auth (68 apps), ahead of bearer or personal tokens (62) and API keys (61).</b>Most apps offer two or more. Only 8 are OAuth-only and 6 are key-only. The agent over-lists methods, so read these as upper bounds.</li>
+</ul>
+
+<h2 id="access">Access model across the 100 apps</h2>
+<div class="bar" id="bar" role="img" aria-label="Access model split across 100 apps"></div>
+<div class="leg" id="leg"></div>
+<p class="mute">Self-serve share by category:</p>
+<div id="cats"></div>
+
+<h2 id="wins">Easy wins and outreach</h2>
+<p><b>22 apps are easy wins</b> (self-serve, buildable, no flags): Salesforce, Pipedrive, Twenty, Podio, Zoho CRM, Close, Twilio, Zoho Cliq, Discord, WhatsApp Business, Mailchimp, systeme.io, Ecwid, MrScraper, Apify, Netlify, Cloudflare, Supabase, MongoDB Atlas, Notion, Airtable, Stripe.</p>
+<p><b>27 apps need outreach</b> (approval, partnership or sales): Attio, DealCloud, Zendesk, Front, Pylon, LiveAgent, Gladly, Google Ads, Meta Ads, LinkedIn Ads, Klaviyo, Pinterest, Threads, Shopify, Magento, Amazon Selling Partner, fanbasis, Waterfall.io, Snowflake, Linear, Monday.com, Harvest, Binance, Paygent Connect, Brex, Ramp, Otter AI. Marketing and ads (6) and support (5) lead the list.</p>
+<p class="mute">Note: Sentry was listed as paid by the agent and corrected to self-serve by my check, and Smartsheet moved from paid to admin approval. Counts above are the agent’s output.</p>
+
+<h2 id="table">All 100 apps</h2>
+<div class="ctl">
+<input id="q" type="search" placeholder="Search app name" aria-label="Search app name">
+<select id="fc" aria-label="Filter by category"><option value="">All categories</option></select>
+<select id="fa" aria-label="Filter by access"><option value="">All access models</option></select>
+<select id="fv" aria-label="Filter by check status"><option value="">All rows</option><option value="1">Checked, matched</option><option value="2">Checked, differed</option><option value="f">Flagged for a human</option></select>
+</div>
+<p class="mute" id="cnt"></p>
+<div class="tw"><table><thead><tr><th>#</th><th>App</th><th>Category</th><th>Access</th><th>Auth</th><th>MCP</th><th>Buildable</th><th>Hand check</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="mute">Auth letters: O OAuth2, K API key, T bearer or personal token, B Basic, J JWT, X other. MCP means the agent found an MCP server. A <span class="fl">⚑</span> marks apps the agent itself flagged for human review (35). This is the agent’s first-pass output. Corrections from the hand check are in the verification section.</p>
+
+<h2 id="agent">What the agent does and where a human was needed</h2>
+<ol class="steps">
+<li>An n8n workflow loops over the 100 apps and posts one app at a time to a small Python service.</li>
+<li>The service runs three web searches per app: auth and docs, how to get access and pricing, and MCP. Official-domain pages are ranked first.</li>
+<li>A language model fills a fixed JSON record and must back every key claim with a verbatim quote and a source URL, and answer “unknown” when the sources are silent.</li>
+<li>A grounding check tests whether each quote really appears in the fetched text. The agent flags an app for a human when confidence is not high, quotes are not found, there is no official source, or a key field is unknown.</li>
+<li>Records go to one JSON file. A pandas script builds the patterns, and this page shows them.</li>
+</ol>
+<p><b>35 of 100 apps were flagged.</b> Reasons (an app can have several): quotes not found 25, confidence below high 10, no official-domain source 7, MCP unknown 3. Mean quote match was 0.69. Models used: open-mistral-nemo for 87 apps, ministral-8b for 8, and gemini-3.5-flash-lite for 5 as the fallback.</p>
+<p><b>Where it broke or needed me:</b></p>
+<ul>
+<li>The free Gemini tier allows 20 requests a day per model and returns “high demand” errors often, so the run moved to Mistral with Gemini as a fallback.</li>
+<li>Salesforce came back as paid on one run and self-serve on another, from the same sources but a different model. One run is not a finding.</li>
+<li>Paygent Connect defeated the agent. The app list describes it as NMI-powered, but the only Paygent site I found is an AI-agent payment wallet. I could not tell which product was meant, so it stays unknown.</li>
+<li>Plain returned an unknown access model.</li>
+</ul>
+
+<h2 id="verify">How accurate is it?</h2>
+<p>I checked 26 apps by hand against official docs: 20 chosen at random (two per category, fixed seed) and the 6 with the weakest quote match. The random 20 is the fair estimate for the 100. The 6 were picked because they looked worst.</p>
+<div class="tw"><table class="sc"><thead><tr><th>Field</th><th>Random 20</th><th>Weak-quote 6</th><th>All 26</th></tr></thead><tbody>
+<tr><td>Access model</td><td>19 (95%)</td><td>5 (83%)</td><td>24 (92%)</td></tr>
+<tr><td>Buildable today</td><td>20 (100%)</td><td>5 (83%)</td><td>25 (96%)</td></tr>
+<tr><td>Existing MCP</td><td>19 (95%)</td><td>2 (33%)</td><td>21 (81%)</td></tr>
+<tr><td>API style</td><td>16 (80%)</td><td>5 (83%)</td><td>21 (81%)</td></tr>
+<tr><td>Auth methods (exact list)</td><td>13 (65%)</td><td>4 (67%)</td><td>17 (65%)</td></tr>
+</tbody></table></div>
+<p class="mute">Counts are apps matched exactly. Of the 26, 12 matched on all four of access, buildable, MCP and auth, and 14 differed on at least one.</p>
+
+<p><b>The misses, in plain terms:</b></p>
+<ul>
+<li><b>Sentry access:</b> agent said paid plan, docs show any user can create tokens. Corrected to self-serve free.</li>
+<li><b>Smartsheet access:</b> agent said paid plan, I found admin approval.</li>
+<li><b>MCP:</b> GitHub (agent no, official server exists), Telegram (agent yes, the only server is a third-party project), Lark (agent yes, I could not confirm), Binance (agent unknown, I found one). The agent confuses official and third-party servers, so the 82 MCP “yes” answers are an upper bound.</li>
+<li><b>Auth lists:</b> 9 apps differ, usually an extra method such as API key or OAuth2 that the docs do not offer for API calls (for example HubSpot, Pylon, Jira, GitHub).</li>
+<li><b>API style:</b> most differences are whether SDK or CLI counts, not a wrong API type.</li>
+<li><b>Paygent Connect:</b> agent said not buildable with no MCP, but the honest answer is unknown.</li>
+</ul>
+<p><b>A low quote match does not mean a wrong answer.</b> Jira (0.11) and ClickUp (0.20) matched my check on access and buildability. The grounding check raises false alarms, so use it as a prompt to look, not as a verdict. It did point at real trouble on MCP: four of the six weak-quote misses were MCP answers.</p>
+<p><b>How the check itself was checked.</b> After my first pass I ran an independent cross-check with live web search on a few apps. It questioned 5 of my rows (Sentry, GitHub, Pylon, Telegram, Paygent) and I re-read the docs and corrected them. Source links for every checked row are in the repo’s verification sheet.</p>
+
+<h2 id="limits">What I did not do</h2>
+<ul>
+<li><b>No second agent pass.</b> I did not re-run the agent with fixed rules, so I cannot show accuracy rising from a first pass to a second. The corrections above are from the hand check. The next step is two rule changes: count MCP only when the vendor publishes it, and list an auth method only when the docs offer it for API calls. Then I would re-test on apps outside this sample.</li>
+<li><b>74 apps were not hand-checked.</b> The patterns above rest on the agent’s answers, which were right on access for 24 of 26 checked apps. Treat the counts as close, not exact.</li>
+<li><b>Blocker groups are keyword-based.</b> They are a first-pass clustering, and “Other” holds some real reasons.</li>
+</ul>
+
+<h2 id="run">Run it yourself</h2>
+<pre>git clone https://github.com/RockyAditya/toolready-research-agent
+cd toolready-research-agent
+python -m pip install -r requirements.txt
+# put GEMINI_API_KEY (and your Mistral key) and TAVILY_API_KEY in .env
+python research_agent.py --ids 2,21,61     # try three apps
+python server.py                           # service that n8n calls
+python analyze.py                          # builds the patterns</pre>
+<p>The n8n workflow export (<code>workflow.json</code>) is in the repo. Import it into n8n and click Execute workflow. Replace the placeholder repo address above with your own before you publish.</p>
+
+</main>
+<footer><div>
+<p><b>ToolReady</b>, a research agent by <b>M. Aditya Vardhan</b>.</p>
+<p>Source and README: <a href="https://github.com/RockyAditya/toolready-research-agent">github.com/RockyAditya/toolready-research-agent</a></p>
+<p>Author: <a href="https://github.com/RockyAditya">github.com/RockyAditya</a></p>
+</div></footer>
+<script>
+var D="1 Salesforce|f|y|JO|y|0|1\n2 HubSpot|f|p|KOT|y|0|2\n3 Pipedrive|f|y|KT|y|0|0\n4 Attio|a|p|KBOT|y|1|0\n5 Twenty|f|y|KO|y|0|0\n6 Podio|f|y|KO|y|0|0\n7 Zoho CRM|f|y|O|y|0|0\n8 Close|f|y|KT|y|0|0\n9 Copper|t|p|KO|y|1|0\n10 DealCloud|a|p|KOT|y|1|0\n11 Zendesk|a|p|O|y|0|0\n12 Intercom|p|p|OT|y|1|0\n13 Freshdesk|f|p|KB|y|1|0\n14 Front|a|p|KO|y|1|1\n15 Pylon|a|p|OT|y|0|2\n16 LiveAgent|a|p|K|n|0|0\n17 Plain|u|y|K|y|1|0\n18 Help Scout|p|p|KO|n|0|0\n19 Gorgias|f|p|BOT|y|0|0\n20 Gladly|a|p|BX|n|0|0\n21 Slack|f|p|OT|y|1|0\n22 Twilio|f|y|KOT|y|0|0\n23 Zoho Cliq|f|y|O|y|0|1\n24 Lark (Larksuite)|f|y|O|y|1|2\n25 Pumble|f|p|KT|y|0|0\n26 Discord|f|y|KOT|n|0|0\n27 Telegram|f|y|KOT|y|1|2\n28 WhatsApp Business|f|y|OT|y|0|0\n29 Aircall|p|p|BT|y|1|0\n30 Vonage|f|y|KOT|y|1|0\n31 Google Ads|a|p|KOX|y|1|0\n32 Meta Ads|a|p|KOX|y|0|1\n33 LinkedIn Ads|a|p|O|u|1|0\n34 GoHighLevel|t|p|OT|n|1|0\n35 Mailchimp|f|y|KO|n|0|0\n36 Klaviyo|a|p|KO|y|0|0\n37 systeme.io|f|y|KT|y|0|0\n38 Pinterest|a|p|OT|y|0|0\n39 Threads (Meta)|a|p|O|y|0|1\n40 SendGrid|t|p|T|u|1|0\n41 Shopify|a|p|KOT|y|0|0\n42 WooCommerce|f|p|K|y|0|2\n43 BigCommerce|t|p|OT|y|0|0\n44 Salesforce Commerce Cloud|t|p|JOT|y|0|0\n45 Magento (Adobe Commerce)|a|p|KOTX|y|1|0\n46 Squarespace|p|p|OT|y|0|0\n47 Ecwid|f|y|KOT|n|0|2\n48 Gumroad|f|p|OX|y|1|0\n49 Amazon Selling Partner|a|p|KOT|y|1|0\n50 fanbasis|a|n|KO|y|1|0\n51 DataForSEO|t|p|B|y|0|2\n52 SE Ranking|t|p|KT|y|0|0\n53 Ahrefs|p|p|T|y|0|0\n54 MrScraper|f|y|KT|y|0|0\n55 Apify|f|y|KT|y|0|0\n56 Firecrawl|f|y|KTX|y|1|0\n57 Bright Data|t|p|KT|y|0|0\n58 Sherlock|n|p|OX|y|0|0\n59 Waterfall.io|s|n|K|y|0|0\n60 Clay|f|p|JKT|y|0|1\n61 GitHub|f|y|BKOT|n|1|2\n62 Vercel|f|p|KOT|y|0|2\n63 Netlify|f|y|KOT|n|0|0\n64 Cloudflare|f|y|KT|y|0|1\n65 Supabase|f|y|JKOT|y|0|0\n66 Neo4j|t|p|KOT|y|0|0\n67 Snowflake|a|p|BJOTX|y|0|0\n68 MongoDB Atlas|f|y|KO|y|0|0\n69 Datadog|t|p|KOT|y|0|0\n70 Sentry|p|p|OT|y|1|2\n71 Notion|f|y|BOT|y|0|0\n72 Airtable|f|y|OT|y|0|0\n73 Linear|a|p|KOT|y|1|0\n74 Jira|f|y|BKT|y|1|2\n75 Asana|f|p|OT|n|0|0\n76 Monday.com|a|p|KOT|y|0|0\n77 ClickUp|f|p|KO|y|1|1\n78 Coda|f|p|KT|y|0|0\n79 Smartsheet|p|p|OT|y|0|2\n80 Harvest|a|p|KOT|n|1|0\n81 Stripe|f|y|BKOT|y|0|1\n82 Plaid|t|p|KO|y|0|0\n83 Binance|a|p|KO|u|1|2\n84 Paygent Connect|u|n||n|1|2\n85 iPayX|f|p|K|y|1|0\n86 QuickBooks|f|p|O|n|1|0\n87 Xero|t|p|O|y|0|0\n88 Brex|a|p|OT|y|0|0\n89 Ramp|a|p|JO|y|0|0\n90 PitchBook|p|p|KT|y|0|1\n91 NotebookLM|p|p|T|n|0|0\n92 Otter AI|a|p|OT|y|0|0\n93 Fathom|f|p|KO|n|0|0\n94 Consensus|f|p|KOT|y|0|1\n95 Reducto|f|y|KTX|y|1|0\n96 Devin|p|p|KT|y|1|0\n97 higgsfield|p|p|K|y|0|0\n98 Mermaid CLI|f|p|T|y|1|0\n99 YouTube Transcript|f|p|T|y|0|1\n100 Grain|f|p|KO|y|1|0";
+var CATS=["CRM and Sales","Support and Helpdesk","Communications and Messaging","Marketing, Ads, Email and Social","Ecommerce","Data, SEO and Scraping","Developer, Infra and Data platforms","Productivity and Project Management","Finance and Fintech","AI, Research and Media-native"];
+var SS=[80,20,90,40,50,70,80,60,50,60];
+var AC={f:["Free self-serve","var(--f)"],t:["Trial","var(--t)"],p:["Paid plan","var(--p)"],a:["Approval or admin","var(--a)"],s:["Contact sales","var(--o)"],n:["No public API","var(--o)"],u:["Unknown","var(--o)"]};
+var BL={y:"yes",p:"partial",n:"no"},MC={y:"yes",n:"no",u:"?"};
+var rows=D.split("\n").map(function(l){var m=l.match(/^(\d+) (.*)$/),x=m[2].split("|");return{id:+m[1],name:x[0],acc:x[1],b:x[2],au:x[3],mc:x[4],fl:x[5]==="1",v:x[6]};});
+var cnt={};rows.forEach(function(r){cnt[r.acc]=(cnt[r.acc]||0)+1;});
+var bar=document.getElementById("bar"),leg=document.getElementById("leg");
+Object.keys(AC).forEach(function(k){if(!cnt[k])return;var d=document.createElement("div");d.style.width=cnt[k]+"%";d.style.background=AC[k][1];d.textContent=cnt[k]>=8?cnt[k]:"";bar.appendChild(d);leg.insertAdjacentHTML("beforeend",'<span><i style="background:'+AC[k][1]+'"></i>'+AC[k][0]+" "+cnt[k]+"</span>");});
+var cg=document.getElementById("cats");
+CATS.map(function(c,i){return[c,SS[i]];}).sort(function(a,b){return b[1]-a[1];}).forEach(function(c){cg.insertAdjacentHTML("beforeend",'<div class="cat"><span>'+c[0]+'</span><div class="tr"><div style="width:'+c[1]+'%"></div></div><b>'+c[1]+"%</b></div>");});
+var fc=document.getElementById("fc"),fa=document.getElementById("fa");
+CATS.forEach(function(c,i){fc.insertAdjacentHTML("beforeend",'<option value="'+i+'">'+c+"</option>");});
+Object.keys(AC).forEach(function(k){fa.insertAdjacentHTML("beforeend",'<option value="'+k+'">'+AC[k][0]+"</option>");});
+var tb=document.getElementById("tb"),ct=document.getElementById("cnt");
+function draw(){
+ var q=document.getElementById("q").value.toLowerCase(),c=fc.value,a=fa.value,v=document.getElementById("fv").value,n=0,h="";
+ rows.forEach(function(r){
+  var ci=Math.floor((r.id-1)/10);
+  if(q&&r.name.toLowerCase().indexOf(q)<0)return;
+  if(c!==""&&+c!==ci)return;
+  if(a&&r.acc!==a)return;
+  if(v==="f"&&!r.fl)return;
+  if((v==="1"||v==="2")&&r.v!==v)return;
+  n++;
+  var chk=r.v==="1"?'<span class="ok">✓ matched</span>':r.v==="2"?'<span class="no">≠ differed</span>':'<span class="mute">–</span>';
+  h+="<tr><td>"+r.id+"</td><td>"+r.name+(r.fl?' <span class="fl" title="Flagged for human review">⚑</span>':"")+'</td><td class="n">'+CATS[ci]+'</td><td><span class="pill" style="background:'+AC[r.acc][1]+'">'+AC[r.acc][0]+"</span></td><td>"+(r.au||"–")+"</td><td>"+MC[r.mc]+"</td><td>"+BL[r.b]+"</td><td>"+chk+"</td></tr>";
+ });
+ tb.innerHTML=h;ct.textContent=n+" of 100 apps shown";
+}
+["q","fc","fa","fv"].forEach(function(i){document.getElementById(i).addEventListener("input",draw);});
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+{
+  "name": "App Research Pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2570fe67-027d-4198-95fd-b9958219be61",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "const apps = [\n{\"id\":1,\"name\":\"Salesforce\",\"category\":\"CRM and Sales\",\"hint\":\"salesforce.com\"},\n{\"id\":2,\"name\":\"HubSpot\",\"category\":\"CRM and Sales\",\"hint\":\"hubspot.com\"},\n{\"id\":3,\"name\":\"Pipedrive\",\"category\":\"CRM and Sales\",\"hint\":\"pipedrive.com\"},\n{\"id\":4,\"name\":\"Attio\",\"category\":\"CRM and Sales\",\"hint\":\"attio.com\"},\n{\"id\":5,\"name\":\"Twenty\",\"category\":\"CRM and Sales\",\"hint\":\"twenty.com (open-source CRM)\"},\n{\"id\":6,\"name\":\"Podio\",\"category\":\"CRM and Sales\",\"hint\":\"podio.com\"},\n{\"id\":7,\"name\":\"Zoho CRM\",\"category\":\"CRM and Sales\",\"hint\":\"zoho.com/crm\"},\n{\"id\":8,\"name\":\"Close\",\"category\":\"CRM and Sales\",\"hint\":\"close.com\"},\n{\"id\":9,\"name\":\"Copper\",\"category\":\"CRM and Sales\",\"hint\":\"copper.com\"},\n{\"id\":10,\"name\":\"DealCloud\",\"category\":\"CRM and Sales\",\"hint\":\"api.docs.dealcloud.com\"},\n{\"id\":11,\"name\":\"Zendesk\",\"category\":\"Support and Helpdesk\",\"hint\":\"zendesk.com\"},\n{\"id\":12,\"name\":\"Intercom\",\"category\":\"Support and Helpdesk\",\"hint\":\"intercom.com\"},\n{\"id\":13,\"name\":\"Freshdesk\",\"category\":\"Support and Helpdesk\",\"hint\":\"freshdesk.com\"},\n{\"id\":14,\"name\":\"Front\",\"category\":\"Support and Helpdesk\",\"hint\":\"front.com\"},\n{\"id\":15,\"name\":\"Pylon\",\"category\":\"Support and Helpdesk\",\"hint\":\"usepylon.com\"},\n{\"id\":16,\"name\":\"LiveAgent\",\"category\":\"Support and Helpdesk\",\"hint\":\"liveagent.com\"},\n{\"id\":17,\"name\":\"Plain\",\"category\":\"Support and Helpdesk\",\"hint\":\"plain.com\"},\n{\"id\":18,\"name\":\"Help Scout\",\"category\":\"Support and Helpdesk\",\"hint\":\"helpscout.com\"},\n{\"id\":19,\"name\":\"Gorgias\",\"category\":\"Support and Helpdesk\",\"hint\":\"gorgias.com\"},\n{\"id\":20,\"name\":\"Gladly\",\"category\":\"Support and Helpdesk\",\"hint\":\"gladly.com\"},\n{\"id\":21,\"name\":\"Slack\",\"category\":\"Communications and Messaging\",\"hint\":\"slack.com\"},\n{\"id\":22,\"name\":\"Twilio\",\"category\":\"Communications and Messaging\",\"hint\":\"twilio.com\"},\n{\"id\":23,\"name\":\"Zoho Cliq\",\"category\":\"Communications and Messaging\",\"hint\":\"zoho.com/cliq\"},\n{\"id\":24,\"name\":\"Lark (Larksuite)\",\"category\":\"Communications and Messaging\",\"hint\":\"open.larksuite.com\"},\n{\"id\":25,\"name\":\"Pumble\",\"category\":\"Communications and Messaging\",\"hint\":\"pumble.com\"},\n{\"id\":26,\"name\":\"Discord\",\"category\":\"Communications and Messaging\",\"hint\":\"discord.com\"},\n{\"id\":27,\"name\":\"Telegram\",\"category\":\"Communications and Messaging\",\"hint\":\"core.telegram.org\"},\n{\"id\":28,\"name\":\"WhatsApp Business\",\"category\":\"Communications and Messaging\",\"hint\":\"developers.facebook.com/docs/whatsapp\"},\n{\"id\":29,\"name\":\"Aircall\",\"category\":\"Communications and Messaging\",\"hint\":\"aircall.io\"},\n{\"id\":30,\"name\":\"Vonage\",\"category\":\"Communications and Messaging\",\"hint\":\"developer.vonage.com\"},\n{\"id\":31,\"name\":\"Google Ads\",\"category\":\"Marketing, Ads, Email and Social\",\"hint\":\"developers.google.com/google-ads\"},\n{\"id\":32,\"name\":\"Meta Ads\",\"category\":\"Marketing, Ads, Email and Social\",\"hint\":\"developers.facebook.com/docs/marketing-apis\"},\n{\"id\":33,\"name\":\"LinkedIn Ads\",\"category\":\"Marketing, Ads, Email and Social\",\"hint\":\"learn.microsoft.com/linkedin/marketing\"},\n{\"id\":34,\"name\":\"GoHighLevel\",\"category\":\"Marketing, Ads, Email and Social\",\"hint\":\"highlevel.stoplight.io\"},\n{\"id\":35,\"name\":\"Mailchimp\",\"category\":\"Marketing, Ads, Email and Social\",\"hint\":\"mailchimp.com/developer\"},\n{\"id\":36,\"name\":\"Klaviyo\",\"category\":\"Marketing, Ads, Email and Social\",\"hint\":\"developers.klaviyo.com\"},\n{\"id\":37,\"name\":\"systeme.io\",\"category\":\"Marketing, Ads, Email and Social\",\"hint\":\"systeme.io (funnel builder)\"},\n{\"id\":38,\"name\":\"Pinterest\",\"category\":\"Marketing, Ads, Email and Social\",\"hint\":\"developers.pinterest.com\"},\n{\"id\":39,\"name\":\"Threads (Meta)\",\"category\":\"Marketing, Ads, Email and Social\",\"hint\":\"developers.facebook.com/docs/threads\"},\n{\"id\":40,\"name\":\"SendGrid\",\"category\":\"Marketing, Ads, Email and Social\",\"hint\":\"sendgrid.com\"},\n{\"id\":41,\"name\":\"Shopify\",\"category\":\"Ecommerce\",\"hint\":\"shopify.dev\"},\n{\"id\":42,\"name\":\"WooCommerce\",\"category\":\"Ecommerce\",\"hint\":\"woocommerce.com/document/woocommerce-rest-api\"},\n{\"id\":43,\"name\":\"BigCommerce\",\"category\":\"Ecommerce\",\"hint\":\"developer.bigcommerce.com\"},\n{\"id\":44,\"name\":\"Salesforce Commerce Cloud\",\"category\":\"Ecommerce\",\"hint\":\"developer.salesforce.com/docs/commerce\"},\n{\"id\":45,\"name\":\"Magento (Adobe Commerce)\",\"category\":\"Ecommerce\",\"hint\":\"developer.adobe.com/commerce\"},\n{\"id\":46,\"name\":\"Squarespace\",\"category\":\"Ecommerce\",\"hint\":\"developers.squarespace.com\"},\n{\"id\":47,\"name\":\"Ecwid\",\"category\":\"Ecommerce\",\"hint\":\"api-docs.ecwid.com\"},\n{\"id\":48,\"name\":\"Gumroad\",\"category\":\"Ecommerce\",\"hint\":\"gumroad.com/api\"},\n{\"id\":49,\"name\":\"Amazon Selling Partner\",\"category\":\"Ecommerce\",\"hint\":\"developer-docs.amazon.com/sp-api\"},\n{\"id\":50,\"name\":\"fanbasis\",\"category\":\"Ecommerce\",\"hint\":\"fanbasis.com\"},\n{\"id\":51,\"name\":\"DataForSEO\",\"category\":\"Data, SEO and Scraping\",\"hint\":\"docs.dataforseo.com\"},\n{\"id\":52,\"name\":\"SE Ranking\",\"category\":\"Data, SEO and Scraping\",\"hint\":\"seranking.com/api\"},\n{\"id\":53,\"name\":\"Ahrefs\",\"category\":\"Data, SEO and Scraping\",\"hint\":\"ahrefs.com/api\"},\n{\"id\":54,\"name\":\"MrScraper\",\"category\":\"Data, SEO and Scraping\",\"hint\":\"docs.mrscraper.com\"},\n{\"id\":55,\"name\":\"Apify\",\"category\":\"Data, SEO and Scraping\",\"hint\":\"docs.apify.com\"},\n{\"id\":56,\"name\":\"Firecrawl\",\"category\":\"Data, SEO and Scraping\",\"hint\":\"firecrawl.dev\"},\n{\"id\":57,\"name\":\"Bright Data\",\"category\":\"Data, SEO and Scraping\",\"hint\":\"brightdata.com\"},\n{\"id\":58,\"name\":\"Sherlock\",\"category\":\"Data, SEO and Scraping\",\"hint\":\"github.com/sherlock-project/sherlock\"},\n{\"id\":59,\"name\":\"Waterfall.io\",\"category\":\"Data, SEO and Scraping\",\"hint\":\"waterfall.io (contact/company intel)\"},\n{\"id\":60,\"name\":\"Clay\",\"category\":\"Data, SEO and Scraping\",\"hint\":\"clay.com\"},\n{\"id\":61,\"name\":\"GitHub\",\"category\":\"Developer, Infra and Data platforms\",\"hint\":\"docs.github.com/rest\"},\n{\"id\":62,\"name\":\"Vercel\",\"category\":\"Developer, Infra and Data platforms\",\"hint\":\"vercel.com/docs/rest-api\"},\n{\"id\":63,\"name\":\"Netlify\",\"category\":\"Developer, Infra and Data platforms\",\"hint\":\"docs.netlify.com/api\"},\n{\"id\":64,\"name\":\"Cloudflare\",\"category\":\"Developer, Infra and Data platforms\",\"hint\":\"developers.cloudflare.com/api\"},\n{\"id\":65,\"name\":\"Supabase\",\"category\":\"Developer, Infra and Data platforms\",\"hint\":\"supabase.com/docs\"},\n{\"id\":66,\"name\":\"Neo4j\",\"category\":\"Developer, Infra and Data platforms\",\"hint\":\"neo4j.com/docs/api\"},\n{\"id\":67,\"name\":\"Snowflake\",\"category\":\"Developer, Infra and Data platforms\",\"hint\":\"docs.snowflake.com\"},\n{\"id\":68,\"name\":\"MongoDB Atlas\",\"category\":\"Developer, Infra and Data platforms\",\"hint\":\"mongodb.com/docs/atlas/api\"},\n{\"id\":69,\"name\":\"Datadog\",\"category\":\"Developer, Infra and Data platforms\",\"hint\":\"docs.datadoghq.com/api\"},\n{\"id\":70,\"name\":\"Sentry\",\"category\":\"Developer, Infra and Data platforms\",\"hint\":\"docs.sentry.io/api\"},\n{\"id\":71,\"name\":\"Notion\",\"category\":\"Productivity and Project Management\",\"hint\":\"developers.notion.com\"},\n{\"id\":72,\"name\":\"Airtable\",\"category\":\"Productivity and Project Management\",\"hint\":\"airtable.com/developers\"},\n{\"id\":73,\"name\":\"Linear\",\"category\":\"Productivity and Project Management\",\"hint\":\"developers.linear.app\"},\n{\"id\":74,\"name\":\"Jira\",\"category\":\"Productivity and Project Management\",\"hint\":\"developer.atlassian.com\"},\n{\"id\":75,\"name\":\"Asana\",\"category\":\"Productivity and Project Management\",\"hint\":\"developers.asana.com\"},\n{\"id\":76,\"name\":\"Monday.com\",\"category\":\"Productivity and Project Management\",\"hint\":\"developer.monday.com\"},\n{\"id\":77,\"name\":\"ClickUp\",\"category\":\"Productivity and Project Management\",\"hint\":\"clickup.com/api\"},\n{\"id\":78,\"name\":\"Coda\",\"category\":\"Productivity and Project Management\",\"hint\":\"coda.io/developers\"},\n{\"id\":79,\"name\":\"Smartsheet\",\"category\":\"Productivity and Project Management\",\"hint\":\"smartsheet.com/developers\"},\n{\"id\":80,\"name\":\"Harvest\",\"category\":\"Productivity and Project Management\",\"hint\":\"harvestapp.com (help.getharvest.com/api-v2)\"},\n{\"id\":81,\"name\":\"Stripe\",\"category\":\"Finance and Fintech\",\"hint\":\"stripe.com/docs/api\"},\n{\"id\":82,\"name\":\"Plaid\",\"category\":\"Finance and Fintech\",\"hint\":\"plaid.com/docs\"},\n{\"id\":83,\"name\":\"Binance\",\"category\":\"Finance and Fintech\",\"hint\":\"binance-docs.github.io\"},\n{\"id\":84,\"name\":\"Paygent Connect\",\"category\":\"Finance and Fintech\",\"hint\":\"paygent (NMI-powered)\"},\n{\"id\":85,\"name\":\"iPayX\",\"category\":\"Finance and Fintech\",\"hint\":\"ipayx.ai/docs\"},\n{\"id\":86,\"name\":\"QuickBooks\",\"category\":\"Finance and Fintech\",\"hint\":\"developer.intuit.com\"},\n{\"id\":87,\"name\":\"Xero\",\"category\":\"Finance and Fintech\",\"hint\":\"developer.xero.com\"},\n{\"id\":88,\"name\":\"Brex\",\"category\":\"Finance and Fintech\",\"hint\":\"developer.brex.com\"},\n{\"id\":89,\"name\":\"Ramp\",\"category\":\"Finance and Fintech\",\"hint\":\"docs.ramp.com\"},\n{\"id\":90,\"name\":\"PitchBook\",\"category\":\"Finance and Fintech\",\"hint\":\"pitchbook.com (research API)\"},\n{\"id\":91,\"name\":\"NotebookLM\",\"category\":\"AI, Research and Media-native\",\"hint\":\"cloud.google.com/gemini (Enterprise API)\"},\n{\"id\":92,\"name\":\"Otter AI\",\"category\":\"AI, Research and Media-native\",\"hint\":\"help.otter.ai (MCP server)\"},\n{\"id\":93,\"name\":\"Fathom\",\"category\":\"AI, Research and Media-native\",\"hint\":\"fathom.video\"},\n{\"id\":94,\"name\":\"Consensus\",\"category\":\"AI, Research and Media-native\",\"hint\":\"consensus.app (OAuth requested)\"},\n{\"id\":95,\"name\":\"Reducto\",\"category\":\"AI, Research and Media-native\",\"hint\":\"reducto.ai (document parsing)\"},\n{\"id\":96,\"name\":\"Devin\",\"category\":\"AI, Research and Media-native\",\"hint\":\"docs.devin.ai (MCP)\"},\n{\"id\":97,\"name\":\"higgsfield\",\"category\":\"AI, Research and Media-native\",\"hint\":\"higgsfield.ai/cli (content suite)\"},\n{\"id\":98,\"name\":\"Mermaid CLI\",\"category\":\"AI, Research and Media-native\",\"hint\":\"github.com/mermaid-js/mermaid-cli\"},\n{\"id\":99,\"name\":\"YouTube Transcript\",\"category\":\"AI, Research and Media-native\",\"hint\":\"transcriptapi.com\"},\n{\"id\":100,\"name\":\"Grain\",\"category\":\"AI, Research and Media-native\",\"hint\":\"grain.com (meeting notes)\"}\n];\n// return apps.filter(a => [2, 3].includes(a.id)).map(a => ({ json: a }));\nreturn apps.map(a => ({ json: a }));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "324aa8c8-c540-40c6-adda-06735c02a211",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "04fe032e-5195-4604-9aed-516462f34cf2",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/research",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"id\": {{ $json.id }},\n  \"name\": {{ JSON.stringify($json.name) }},\n  \"category\": {{ JSON.stringify($json.category) }},\n  \"hint\": {{ JSON.stringify($json.hint) }}\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        624,
+        0
+      ],
+      "id": "cd9beaab-4072-4d97-85fa-06583082fb6c",
+      "name": "HTTP Request",
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "210a2a7b-e2cb-4cbb-ac53-64b9bdda3d23",
+  "meta": {
+    "instanceId": "ba0e2f11f2eb21ad3eff3e231cefe311eced2bc6c28e7561d98b3fd42b44a74a"
+  },
+  "id": "Yk9F0JGz0fv6GYLl",
+  "tags": []
+}
